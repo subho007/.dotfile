@@ -23,10 +23,6 @@ if [[ -d "/opt/homebrew/opt/make/libexec" ]]; then
     export PATH="/opt/homebrew/opt/make/libexec/gnubin:$PATH"
 fi
 
-if [[ -d "/usr/local/opt/openssl@1.1/bin" ]]; then
-    export PATH="/usr/local/opt/openssl@1.1/bin:$PATH"
-fi
-
 if [[ -d "/opt/homebrew/opt/openssl@3/bin" ]]; then
     export PATH="/opt/homebrew/opt/openssl@3/bin:$PATH"
 fi
