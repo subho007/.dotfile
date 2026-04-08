@@ -89,3 +89,7 @@ __pycache__/
 
 # Virtual Envs
 .venv
+
+# AI based files
+CLAUDE.md
+.claude

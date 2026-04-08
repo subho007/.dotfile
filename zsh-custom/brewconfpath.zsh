@@ -78,7 +78,7 @@ fi
 
 if [[ -f "/usr/local/bin/zoxide" ]] || [[ -f "/opt/homebrew/bin/zoxide" ]] then
     autoload -Uz compinit
-    eval "$(zoxide init zsh --cmd cd)"
+    eval "$(zoxide init zsh --cmd j)"
     export _ZO_ECHO=1
 fi
 

@@ -1,3 +1,10 @@
+# OPENSPEC:START
+# OpenSpec shell completions configuration
+fpath=("/Users/subho/.zsh/completions" $fpath)
+autoload -Uz compinit
+compinit
+# OPENSPEC:END
+
 export LANG="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 export LC_CTYPE="en_US.UTF-8"
@@ -55,6 +62,7 @@ zinit is-snippet for OMZ::plugins/extract/extract.plugin.zsh
 
 export AUTOSWITCH_DEFAULT_PYTHON="$(which python3)"
 zinit load MichaelAquilina/zsh-autoswitch-virtualenv
+zinit load Tarrasch/zsh-autoenv
 
 # ZSH native config
 
@@ -85,3 +93,13 @@ export PATH="$PATH:/Users/subho/.local/bin"
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 zinit light Aloxaf/fzf-tab
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/subho/.lmstudio/bin"
+
+# Added by Windsurf
+export PATH="/Users/subho/.codeium/windsurf/bin:$PATH"
+eval "$(rbenv init -)"
+
+# OpenClaw Completion
+source "/Users/subho/.openclaw/completions/openclaw.zsh"
