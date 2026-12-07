@@ -103,3 +103,26 @@ eval "$(rbenv init -)"
 
 # OpenClaw Completion
 source "/Users/subho/.openclaw/completions/openclaw.zsh"
+
+# Second Claude Code login (MatterSec account) "claude-matt", shares rules/skills/plugins with ~/.claude.
+# Before each launch, links every project's memory/ so both logins read and write the same memory.
+_claude_matt_link_memory() {
+  local src=$HOME/.claude/projects dst=$HOME/.claude-matt/projects p m
+  # current dir: make sure its memory exists in ~/.claude so it is shared from the very first session
+  p=${PWD//[^a-zA-Z0-9]/-}
+  mkdir -p "$src/$p/memory" "$dst/$p"
+  # memory created inside claude-matt (real dir, nothing in ~/.claude yet): move it into ~/.claude
+  for m in "$dst"/*/memory(N/); do
+    [[ -L $m ]] && continue
+    p=${${m:h}:t}
+    [[ -e $src/$p/memory ]] && { print -u2 "claude-matt: $p has memory in both logins, left unlinked"; continue; }
+    mkdir -p "$src/$p" && mv "$m" "$src/$p/memory"
+  done
+  # link every ~/.claude memory into claude-matt
+  for m in "$src"/*/memory(N/); do
+    p=${${m:h}:t}
+    [[ -e $dst/$p/memory || -L $dst/$p/memory ]] && continue
+    mkdir -p "$dst/$p" && ln -s "$m" "$dst/$p/memory"
+  done
+}
+claude-matt() { _claude_matt_link_memory; CLAUDE_CONFIG_DIR=$HOME/.claude-matt command claude "$@"; }
