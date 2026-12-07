@@ -104,6 +104,15 @@ eval "$(rbenv init -)"
 # OpenClaw Completion
 source "/Users/subho/.openclaw/completions/openclaw.zsh"
 
+# rustup-managed toolchain (added by rustup setup)
+. "$HOME/.cargo/env"
+
+# GitHub token for Claude Code github MCP plugin (sourced from gh keyring)
+export GITHUB_PERSONAL_ACCESS_TOKEN="$(gh auth token)"
+
+# added by hubspot installer
+export PATH="/Users/subho/.hubspot/bin:$PATH"
+
 # Second Claude Code login (MatterSec account) "claude-matt", shares rules/skills/plugins with ~/.claude.
 # Before each launch, links every project's memory/ so both logins read and write the same memory.
 _claude_matt_link_memory() {
