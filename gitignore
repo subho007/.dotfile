@@ -93,3 +93,5 @@ __pycache__/
 # AI based files
 CLAUDE.md
 .claude
+
+**/.claude/settings.local.json
